@@ -8,6 +8,6 @@ This project provides the possibility to define new languages (DSLs) by means of
 * [[Getting started|Getting-Started]]
 * [[Hello World Example|Hello-World-Example]]
 * Examples
-  * Simple Expression language
+  * [[Simple Expression language]]
 
 _to be continued_
