@@ -1,0 +1,27 @@
+## Writing Grammar Files
+
+In node-xsyn, grammar files are the most common way of defining the syntax and semantic actions of a language. By conventions they use the suffix ".gra"; however this is not required and often other names are used especially when the grammar file is also serving as its own documentation (see [[Literate Programming]] feature).
+
+The general structure of a grammar file is as follows:
+
+---
+_options_
+
+_header code_
+
+_grammar rules_
+
+_footer code_
+
+---
+Except the _grammar rules_, the other parts are optional; we will cover them later.
+
+### Lexical Conventions
+
+In node-xsyn, there is no separate definition of a "lexer" as it is done in other approaches like ANTLR or Lex/Yacc. The reason for this is that experience has shown that the vast majority of languages anyway uses the same kind of basic lexical definitions: Identifiers, Numbers, Symbols, Parenthesis, Strings. Node-xsyn has builtin lexical definitions for all of those categories; this makes defining a language much easier. The small price to pay is that languages using non-standard token definitions cannot be defined in this framework at this point in time.
+
+The following are the predefined token definitions that can be used in the grammar as part of a right-hand-side of a production rule:
+
+
+
+### Grammar Rules
