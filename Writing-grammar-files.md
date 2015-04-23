@@ -86,3 +86,5 @@ Next, we will add actions to the rules that will enable the calculation of our e
 Start : 'calculate' UnitExpr {% $$ = $2; %}
       ;
 ```
+This action uses the $-notation to refer to the elements and the result of the rule.
+* the 
