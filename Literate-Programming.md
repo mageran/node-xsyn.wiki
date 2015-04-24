@@ -1,8 +1,13 @@
-### Literate Programming
+## Literate Programming
+
+Literate programming refers to the style of writing application code and specification, where the code is embedded in the documentation in contrast to traditional source code, where the documentation is embedded into the code by means of comments (e.g. /** ... */ JavaDoc style comments). Node-xsyn supports the literate programming style, because it fits very well into the general idea of using domain-specific languages (DSLs) for software development:
+
+* One of the goals of DSLs is to make the program code more readable by, for instance, using keywords and constructs that are easy to use by domain experts, thus bringing the coding closer to the actual problem domain. The goal is to make the programs more concise and readable, and embedding the code into a document that is designed as documentation supports that goal.
+
+* A single file can actually serve as input for different DSLs, which is a useful feature when these DSLs serve different aspects of the application. For instance, there could be a DSL that is has special syntax for data model, while another one would be dealing with presentation-related aspects. By using different "code brackets" for the DSLs, the code can be side-by-side in the same input file.
 
 
-
-## Usage
+#### Usage
 
 In order to mark those portions of the input file that are treated as input for the parser, these options are used to specify the start and the end of the code portion respectively. A common use case is the usage of html files as input and define custom tags for the code, for instance:
 
