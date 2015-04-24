@@ -18,6 +18,6 @@ In order to define the so-called "code-brackets", you can define `codeStart` and
 ```
 Now, only the code in between those symbols are fed to the parser; there can be any number of those sections, which are concatenated together and fed to the generated parser. The rest of the file contents is ignored. An example grammar is given [[here|https://github.com/mageran/node-xsyn/blob/master/examples/expr/expr_wcb.gra]] and an input for that language is [[here|https://github.com/mageran/node-xsyn/blob/master/examples/expr/input.html]].
 
-<iframe src="">
+<iframe src="https://raw.githubusercontent.com/mageran/node-xsyn/master/examples/expr/expr.html">
 
 </iframe>
