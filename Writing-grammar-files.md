@@ -66,15 +66,15 @@ Expr : Term plusMinus Expr
      ;
 
 Term : number Unit
-     | '(' UnitExpr ')'
      | '(' Expr ')'
      ;
      
 plusMinus : '+' | '-' ;
 
-Unit : 'inch'
+Unit : 'mm'
      | 'cm'
-     | 'mm'
+     | 'm'
+     | 'inch'
      | 'feet'
      ;
 ```
@@ -86,5 +86,22 @@ Next, we will add actions to the rules that will enable the calculation of our e
 Start : 'calculate' UnitExpr {% $$ = $2; %}
       ;
 ```
-This action uses the $-notation to refer to the elements and the result of the rule.
-* the 
+This action uses the $-notation to refer to the elements and the result of the rule:
+<ul>
+<li> The variable $<em>n</em> refers to the <em>n</em>'s element of the rule's right-hand-side, starting with index 1.
+<li> The variable $$ represents the result of the rule itself; this value is passed "up" to the parent rule.
+</ul>
+(If now action is given then "$$ = $1;" is used as default, or "$$ = null;" if the right-hand-side of the rule is empty.)
+
+The action in the above rule states that the result of the UnitExpr ($2) is also the result of the rule itself.
+
+Let's now look at the actual expressions. The idea that we are implementing for the actions is that each of the expressions return a number that represents the expression in some normalized unit, let's say in our case millimeters (mm). So, all the expressions are returned in that unit, so calculations become straight-forward. For that, we let the Unit nonterminal always return a number that represents the conversion factor to millimeter:
+
+```
+Unit : 'mm' {% $$ = 1.0; %}
+     | 'cm' {% $$ = 10.0; %}
+     | 'm'  {% $$ = 1000.0; %}
+     | 'inch' {% $$ = 25.4; %}
+     | 'feet' {% $$ = 304.8; %}
+     ;
+```
