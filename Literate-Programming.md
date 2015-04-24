@@ -20,4 +20,4 @@ Now, only the code in between those symbols are fed to the parser; there can be 
 
 Some things to note:
 * If a language definition contains the above code bracket definition, and the input (file) does **not** contain the respective strings, then the entirety of the file is taken as input to the parser.
-* Grammar definitions themselves can be written in a literate programming style; the code-start and code-end symbols are `<grammar>` and `</grammar>`. This lends itself to writing grammars inside html files are defining special css style attributes for the grammar tag, as it is done in [[this|]] example.
+* Grammar definitions themselves can be written in a literate programming style; the code-start and code-end symbols are `<grammar>` and `</grammar>`. This lends itself to writing grammars inside html files are defining special css style attributes for the grammar tag, as it is done in [[this|https://github.com/mageran/node-xsyn/blob/master/examples/expr/expr.html]] example.
