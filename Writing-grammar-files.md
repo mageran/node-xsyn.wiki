@@ -42,7 +42,7 @@ A language definition consists of a sequence of production rules, each of which 
               ...
             ;
 </pre>
-The first nonterminal is used as start symbol of the grammar. Currently, the notation used to specify the grammar is BNF-like (not EBNF, no optional brackets, repetitions (* or +) etc.; in the future the EBNF notations might be added). The right-hand-sides of a production rule can be empty (i.e. epsilon productions); the _action_code_ part (including the {% %} parenthesis) are also optional.
+The first nonterminal is used as start symbol of the grammar. Currently, the notation used to specify the grammar is BNF-like (not EBNF, no optional brackets, repetitions (* or +) etc.; in the future the EBNF notations might be added). The right-hand-sides of a production rule can be empty (i.e. epsilon productions); the _action_code_ part (including the {% %} parenthesis) is also optional.
 
 #### Running example: A unit-aware expression language
 
@@ -52,7 +52,9 @@ As an example, we will use a language that allows for calculating simple express
 calculate 17.4 inch + 3cm in inch
 ```
 
-For simplicity, we will only support addition and subtraction. We will now define the grammar that would except inputs like this. We start with the plain production rules, i.e. we will leave out the actions that calculate the expressions for now:
+##### Language definition without semantic actions
+
+For simplicity, we will only support addition and subtraction. We will now define the grammar that would accept inputs like the one above. We start with the plain production rules, i.e. we will leave out the actions that calculate the expression result for now:
 
 ```
 Start : 'calculate' UnitExpr
@@ -95,7 +97,7 @@ This action uses the $-notation to refer to the elements and the result of the r
 
 The action in the above rule states that the result of the UnitExpr ($2) is also the result of the rule itself.
 
-Let's now look at the actual expressions. The idea that we are implementing for the actions is that each of the expressions return a number that represents the expression in some normalized unit, let's say in our case millimeters (mm). So, all the expressions are returned in that unit, so calculations become straight-forward. For that, we let the Unit nonterminal always return a number that represents the conversion factor to millimeter:
+Let's now look at the actual expressions. The idea is that each of the expressions returns a number that represents the expression in some normalized unit, let's say in our case millimeters (mm). So, all the expressions are returned in that unit, so calculations become straight-forward. For that, we let the Unit nonterminal always return a number that represents the conversion factor to millimeter:
 
 ```
 Unit : 'mm' {% $$ = 1.0; %}
@@ -104,4 +106,84 @@ Unit : 'mm' {% $$ = 1.0; %}
      | 'inch' {% $$ = 25.4; %}
      | 'feet' {% $$ = 304.8; %}
      ;
+```
+
+Consequently, the actions for the `Term` non-terminal are as follows:
+
+```
+Term : number Unit {% $$ = $1 * $2; %}
+     | '(' Expr ')' {% $$ = $2; %}
+     ;
+```
+
+The action for the first production rule of `Expr` is responsible for applying the plus or minus operator. For illustration purposes, we are using the second alternative for specifying a rule action for that: a Javascript function:
+```
+Expr : Term plusMinus Expr {%
+           function(t,op,e) {
+              if (op === '+') return t + e;
+              return t - e;
+           }
+        %}
+     | Term
+     ;
+```
+The parameters of the function must reflect the elements of the right-hand-side in the exact same order, so parameter ``t`` stands for the `Term`, `op` for `plusMinus`, and `e` for the `Expr`. The second rule above, the one that just consists of `Term` doesn't need an action attached to it, because the default action `$$ = $1;` fits here. The same is true for the rules of the `plusMinus` non-terminal.
+
+Finally, we have to convert the normalized value into the unit that we want the result to have. This is done in the action attached to the `UnitExpr` rule:
+
+```
+UnitExpr : Expr 'in' Unit {% $$ = $1 / $3; %}
+         ;
+```
+
+##### Complete Language definition (including semantic actions)
+
+Putting it all together, we have the final language definition for our little unit-aware calculator language:
+
+```
+Start : 'calculate' UnitExpr {% $$ = $2; %}
+      ;
+
+UnitExpr : Expr 'in' Unit {% $$ = $1 / $3; %}
+         ;
+
+Expr : Term plusMinus Expr {%
+           function(t,op,e) {
+              if (op === '+') return t + e;
+              return t - e;
+           }
+        %}
+     | Term
+     ;
+
+Term : number Unit {% $$ = $1 * $2; %}
+     | '(' Expr ')' {% $$ = $2; %}
+     ;
+     
+plusMinus : '+' | '-' ;
+
+Unit : 'mm' {% $$ = 1.0; %}
+     | 'cm' {% $$ = 10.0; %}
+     | 'm'  {% $$ = 1000.0; %}
+     | 'inch' {% $$ = 25.4; %}
+     | 'feet' {% $$ = 304.8; %}
+     ;
+```
+
+#### Using the language in your Javascript code
+
+Let's assume the above grammar is contained in a file name "unit_expr.gra". We can then use the language in our nodejs code as follows:
+
+```javascript
+// import the node-xsyn module:
+var xsyn = require('node-xsyn');
+// Load the object definition of the language:
+var ExprLang = require(xsyn.languageModule('unit_expr.gra'));
+// create an instance of the language:
+var expr = new ExprLang();
+// invoke the parser on a sample input and return the result:
+var result = expr.parser.run('calculate 17.4 inch + 3cm in inch');
+
+// print out the result of this calculation (18.58110236220472):
+console.log(result);
 ```
