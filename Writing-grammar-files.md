@@ -190,7 +190,22 @@ console.log(result);
 
 ### Adding custom Javascript code
 
-The code that is generated for a language resembles a Javascript object definition; the code above shows how to create new objects and invoke the generated parser methods. In order to add custom Javascript code, the *header_code* and *footer_code* section mentioned at the beginning of this page in the following way:
+The code that is generated for a language resembles a Javascript object definition; the code above shows how to create new objects and invoke the generated parser methods. In order to add custom Javascript code, the *header_code* and *footer_code* sections mentioned at the beginning of this page can be used for that in the following way:
 
-* The *header_code* section is copied as-is at the top of the Javascript file representing the generated parser object. Typically, the header code would contain the "require" statements of any additional modules that are used in the action code of the grammar rules.
-* The *footer_code* section is copied as-is *inside the constructor function* of the parser object definition. That means this section can be used to define methods, getters, and setters for the parser object. The Javascript symbol "this" is defined and hold the value of the parser instance object. An example for that can be found in the Expression Language example [[here|https://github.com/mageran/node-xsyn/blob/master/examples/expr/expr.gra]] (see the `this.processExpr()` function definition.
+* The **header_code** section is copied as-is at the top of the Javascript file representing the generated parser object. Typically, the header code would contain the "require" statements of any additional modules that are used in the action code of the grammar rules.
+* The **footer_code** section is copied as-is *inside the constructor function* of the parser object definition. That means this section can be used to define methods, getters, and setters for the parser object. The Javascript symbol "this" is defined and hold the value of the parser instance object. An example for that can be found in the Expression Language example [[here|https://github.com/mageran/node-xsyn/blob/master/examples/expr/expr.gra]] (see the `this.processExpr()` function).
+
+### Specifying options for the parser generator
+
+Options to control certain aspects of the parser generation process can be given at the beginning of a grammar file. The have the format
+```
+%option:string
+```
+Currently, the only options that are recognized by the system are `codeStart` and `codeEnd`, which are used in the context of the [[Literate Programming]] feature. In order to mark those portions of the input file that are treated as input for the parser, these options are used to specify the start and the end of the code portion respectively. A common use case is the usage of html files as input and define custom tags for the code, for instance:
+
+```
+%codeStart: '<mylang>'
+...
+%codeEnd: '</mylang>'
+```
+Now, only the code in between these symbols are fed to the parser; there can be any number of those sections.
