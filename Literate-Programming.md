@@ -1,6 +1,6 @@
 ## Literate Programming
 
-Literate programming refers to the style of writing application code and specification, where the code is embedded in the documentation in contrast to traditional source code, where the documentation is embedded into the code by means of comments (e.g. /** ... */ JavaDoc style comments). Node-xsyn supports the literate programming style, because it fits very well into the general idea of using domain-specific languages (DSLs) for software development:
+Literate programming refers to the style of writing application code and specifications, where the code is embedded in the documentation in contrast to traditional source code, where the documentation is embedded into the code by means of comments (e.g. /** ... */ JavaDoc style comments). Node-xsyn supports the literate programming style, because it fits very well into the general idea of using domain-specific languages (DSLs) for software development:
 
 * One of the goals of DSLs is to make the program code more readable by, for instance, using keywords and constructs that are easy to use by domain experts, thus bringing the coding closer to the actual problem domain. The goal is to make the programs more concise and readable, and embedding the code into a document that is designed as documentation supports that goal.
 
@@ -20,4 +20,4 @@ Now, only the code in between those symbols are fed to the parser; there can be 
 
 Some things to note:
 * If a language definition contains the above code bracket definition, and the input (file) does **not** contain the respective strings, then the entirety of the file is taken as input to the parser.
-* Grammar definitions themselves can be written in a literate programming style; the code-start and code-end symbols are `<grammar>` and `</grammar>`. This lends itself to writing grammars inside html files are defining special css style attributes for the grammar tag, as it is done in [[this|https://github.com/mageran/node-xsyn/blob/master/examples/expr/expr.html]] example.
+* Grammar definitions themselves can be written in a literate programming style; the code-start and code-end symbols are `<grammar>` and `</grammar>`. This lends itself to writing grammars inside html files and defining special css style attributes for the grammar tag, as it is done in [[this|https://github.com/mageran/node-xsyn/blob/master/examples/expr/expr.html]] example.
