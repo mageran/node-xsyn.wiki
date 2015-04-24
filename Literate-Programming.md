@@ -9,7 +9,7 @@ Literate programming refers to the style of writing application code and specifi
 
 #### Usage
 
-In order to mark those portions of the input file that are treated as input for the parser, these options are used to specify the start and the end of the code portion respectively. A common use case is the usage of html files as input and define custom tags for the code, for instance:
+In order to define the so-called "code-bracket", you can define `codeStart` and `codeEnd` as options at the beginning of a grammar file. They are used to mark those portions of the input file that are treated as input for the parser, these options are used to specify the start and the end of the code portion respectively. A common use case is the usage of html files as input and define custom tags for the code, for instance:
 
 ```
 %codeStart: '<mylang>'
