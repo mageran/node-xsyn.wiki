@@ -208,4 +208,4 @@ Currently, the only options that are recognized by the system are `codeStart` an
 ...
 %codeEnd: '</mylang>'
 ```
-Now, only the code in between these symbols are fed to the parser; there can be any number of those sections.
+Now, only the code in between those symbols are fed to the parser; there can be any number of those sections, which are concatenated together and fed to the generated parser. The rest of the file contents is ignored. An example of that is given [[here|https://github.com/mageran/node-xsyn/blob/master/examples/expr/expr_wcb.gra]]
