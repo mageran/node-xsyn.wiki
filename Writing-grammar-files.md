@@ -93,7 +93,7 @@ This action uses the $-notation to refer to the elements and the result of the r
 <li> The variable $<em>n</em> refers to the <em>n</em>'s element of the rule's right-hand-side, starting with index 1.
 <li> The variable $$ represents the result of the rule itself; this value is passed "up" to the parent rule.
 </ul>
-(If now action is given then "$$ = $1;" is used as default, or "$$ = null;" if the right-hand-side of the rule is empty.)
+(If no action is given then "$$ = $1;" is used as default, or "$$ = null;" if the right-hand-side of the rule is empty.)
 
 The action in the above rule states that the result of the UnitExpr ($2) is also the result of the rule itself.
 
