@@ -16,7 +16,7 @@ In order to define the so-called "code-brackets", you can define `codeStart` and
 ...
 %codeEnd: '</mylang>'
 ```
-Now, only the code in between those symbols are fed to the parser; there can be any number of those sections, which are concatenated together and fed to the generated parser. The rest of the file contents is ignored. An example grammar is given [[here|https://github.com/mageran/node-xsyn/blob/master/examples/expr/expr_wcb.gra]] and an input for that language is [[here|https://github.com/mageran/node-xsyn/blob/master/examples/expr/input.html]].
+Now, only the code in between those symbols are fed to the parser; there can be any number of those sections, which are concatenated together and fed to the generated parser. The rest of the file contents is ignored. An example grammar is given [[here|https://github.com/mageran/node-xsyn/blob/master/examples/expr/expr_wcb.gra]] and an input for that language is [[here|https://github.com/mageran/node-xsyn/blob/master/examples/expr/input.html]] and formatted as html [[here|https://rawgit.com/mageran/node-xsyn/master/examples/expr/input.html]].
 
 Some things to note:
 * If a language definition contains the above code bracket definition, and the input (file) does **not** contain the respective strings, then the entirety of the file is taken as input to the parser.
