@@ -1,6 +1,6 @@
 # Lexical Analysis
 
-Node-xsyn has a built-in set of tokens and currently does not offer the definition of arbitrary, user-defined tokens. The reason for this is mostly because experience has shown that the majority of DSLs being defined more or less use the same set of token definitions, namely those resembling the ones used in standard programming languages like Java, Javascript, etc.
+Node-xsyn has a built-in set of tokens and in addition provides the possibility to define custom tokens using regular expressions.
 
 The following are the built-in tokens that can be used in language definitions:
 
