@@ -94,5 +94,27 @@ VariableAssignment : AtIdent ':=' number
 
 Running this on input `@abc := 99` would print out `assign 99 to abc`.
 
+### Token Definition Actions
+
+The token definitions themselves can have actions attached to them in the same way as the normal grammar rules. We could attach the following action to our token definition:
+
+```
+token $ AtIdent : '@([A-Za-z][A-Za-z0-9]*)'
+                  {%
+                      $$ = { fullname : $1[0], idname : $1[1] };
+                  %}
+                ;
+```
+
+Then the rule action would look something like this:
+
+```
+VariableAssignment : AtIdent ':=' number
+                     {%
+                        console.log('assign ' + $3 + ' to ' + $1.idname);
+                     %}
+                   ;
+```
+
 
 
