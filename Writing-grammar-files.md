@@ -20,17 +20,7 @@ Except the _grammar rules_, the other parts are optional; we will cover them lat
 
 In node-xsyn, there is no separate definition of a "lexer" as it is done in other approaches like ANTLR or Lex/Yacc. The reason for this is that experience has shown that the vast majority of languages anyway uses the same kind of basic lexical definitions: Identifiers, Numbers, Symbols, Parenthesis, Strings. Node-xsyn has builtin lexical definitions for all of those categories; this makes defining a language much easier. The small price to pay is that languages using non-standard token definitions cannot be defined in this framework at this point in time.
 
-The following are the predefined token definitions that can be used in the grammar as part of a right-hand-side of a production rule:
-
-| Notation | Description|Semantic Value|Examples|
-|----------|------------|--------------|--------|
-|ident| An identifier consisting of letters and numbers and the underscore '_' symbol; cannot start with a number.| The string representation of the identifier|`foo` `bar47` `b_z`|
-|number|Decimal number including floating point numbers|the numeric value|`123` `3.1415`|
-|string|An arbitrary sequence of characters (excluding line-breaks) enclosed in either single-quotes or double-quotes; the backslash can be used to escape the quote used for the string. (Javascript-style strings)|The string value of the string **excluding** the quotes.| <kdb>"a&nbsp;string..."</kbd> <kdb>'I&nbsp;don\'t&nbsp;know.'</kbd>|
-|'_letters_'|Definition of a keyword; the symbols must be letters, digits, or underscore|The string representation of the keyword|`'if'` `'while'` `'function'`|
-|'_symbols_'|Definition of a keysymbol; the symbol can consist of a combination of the following characters <kbd>&#x7E;&#x60;&#x21;@&#x23;&#x24;&#x25;&#x5E;&#x26;*_-+&#x3D;&#x7C;&#x5C;&#x3A;&#x3B;&#x3C;&#x3E;&#x2C;.&#x3F;/</kbd>|The string representation of the symbol|`'+'` `'&&'`|
-|longstring|An arbitrary sequence of characters (including line-breaks) enclosed using '{%' and '%}'. Longstrings can be nested inside each other.|The string without the opening '{%' and closing '%}'.| <kbd>{% this is a<p>long string%}</kbd> <kbd>{% This is a {% nested %} long string.%}|
-
+Predefined and custom token definitions can be used in the grammar as part of a right-hand-side of a production rule. For a more detailed description of this please see page [[Lexical Analysis]].
 
 ### Grammar Rules
 
