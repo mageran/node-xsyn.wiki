@@ -18,7 +18,7 @@ Except the _grammar rules_, the other parts are optional; we will cover them lat
 
 ### Lexical Conventions
 
-In node-xsyn, there is no separate definition of a "lexer" as it is done in other approaches like ANTLR or Lex/Yacc. The reason for this is that experience has shown that the vast majority of languages anyway uses the same kind of basic lexical definitions: Identifiers, Numbers, Symbols, Parenthesis, Strings. Node-xsyn has builtin lexical definitions for all of those categories; this makes defining a language much easier. The small price to pay is that languages using non-standard token definitions cannot be defined in this framework at this point in time.
+In node-xsyn, there is no separate definition of a "lexer" as it is done in other approaches like ANTLR or Lex/Yacc. The reason for this is that experience has shown that the vast majority of languages anyway uses the same kind of basic lexical definitions: Identifiers, Numbers, Symbols, Parenthesis, Strings. Node-xsyn has builtin lexical definitions for all of those categories; this makes defining a language much easier.
 
 Predefined and custom token definitions can be used in the grammar as part of a right-hand-side of a production rule. For a more detailed description of this please see page [[Lexical Analysis]].
 
